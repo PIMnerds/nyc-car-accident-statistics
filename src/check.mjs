@@ -17,6 +17,18 @@ for (const span of ['byYear', 'byMonth']) {
 }
 if (!problems) console.log('Boroughs and unplaced crashes add up to the citywide totals.');
 
+// A road's crashes in each borough plus its crashes in no borough are its citywide total.
+const roadsBefore = problems;
+for (const r of s.wholeRoads.roads) {
+  const sum = Object.values(r.crashesByBorough).reduce((t, n) => t + n, 0) + r.crashesNotPlacedInABorough;
+  if (sum !== r.crashes) { problems++; console.log(`WRONG ${r.name}: boroughs and unplaced add up to ${sum}, road ${r.crashes}`); }
+}
+if (problems === roadsBefore) console.log('Every road adds up across its boroughs.');
+
+// No one hurt and no named cause are parts of the whole.
+const hurtFree = Object.values(s.noOneHurt.byYear).reduce((t, n) => t + n, 0);
+if (hurtFree > s.crashes || s.noNamedCause.crashes > s.crashes) { problems++; console.log('WRONG no-one-hurt or no-named-cause counts exceed all crashes'); }
+
 // The city keeps revising its records, so a small difference means they changed after the download.
 const rows = await query(CRASHES, {
   $select: 'date_extract_y(crash_date) as year, count(*) as crashes, sum(number_of_persons_injured) as injured',
