@@ -1,0 +1,14 @@
+{
+  "name": "nyc-car-accident-statistics",
+  "version": "1.0.0",
+  "description": "Counts New York City car crashes by ZIP code, borough, hour, road and cause from NYC Open Data",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "download": "node src/download.mjs",
+    "count": "node src/count.mjs",
+    "check": "node src/check.mjs"
+  },
+  "license": "MIT"
+}
